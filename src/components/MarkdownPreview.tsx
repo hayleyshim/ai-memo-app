@@ -18,12 +18,7 @@ export default function MarkdownPreview({ content }: MarkdownPreviewProps) {
         remarkPlugins={[remarkGfm]}
         components={{
           a: ({ href, children, ...props }) => (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              {...props}
-            >
+            <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
               {children}
             </a>
           ),

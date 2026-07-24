@@ -13,14 +13,14 @@
 
 ## 컴포넌트 목록
 
-| 파일 | 역할 |
-|------|------|
-| `MemoApp.tsx` | 서버 초기 데이터를 받아 전체 클라이언트 상호작용 조정 |
-| `MemoForm.tsx` | 메모 생성/편집 모달 폼 (AI 태그 추천 포함) |
-| `MemoItem.tsx` | 개별 메모 카드 렌더링 |
-| `MemoList.tsx` | 메모 목록 및 필터/검색 UI |
-| `MemoDetail.tsx` | 메모 상세보기 모달 (원본/미리보기 비교, AI 요약 호출) |
-| `MarkdownPreview.tsx` | react-markdown + remark-gfm 기반 마크다운 렌더러 |
+| 파일                  | 역할                                                  |
+| --------------------- | ----------------------------------------------------- |
+| `MemoApp.tsx`         | 서버 초기 데이터를 받아 전체 클라이언트 상호작용 조정 |
+| `MemoForm.tsx`        | 메모 생성/편집 모달 폼 (AI 태그 추천 포함)            |
+| `MemoItem.tsx`        | 개별 메모 카드 렌더링                                 |
+| `MemoList.tsx`        | 메모 목록 및 필터/검색 UI                             |
+| `MemoDetail.tsx`      | 메모 상세보기 모달 (원본/미리보기 비교, AI 요약 호출) |
+| `MarkdownPreview.tsx` | react-markdown + remark-gfm 기반 마크다운 렌더러      |
 
 ## Implementation Patterns
 
@@ -38,11 +38,7 @@ interface ComponentNameProps {
 export default function ComponentName({ ...props }: ComponentNameProps) {
   // 상태 및 로직
 
-  return (
-    <div className="...">
-      {/* JSX */}
-    </div>
-  )
+  return <div className="...">{/* JSX */}</div>
 }
 ```
 

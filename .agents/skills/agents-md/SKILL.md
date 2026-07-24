@@ -33,31 +33,31 @@ description: AGENTS.md 거버넌스 시스템을 분석·생성하는 마스터 
 루트 파일은 다음 필수 섹션을 포함하여 작성합니다.
 
 - **Operational Commands (최우선)**
-    - 프로젝트 빌드, 실행, 테스트를 위한 **구체적 명령어** 명시 (예: `bun run dev`, `bun test`).
-    - 프로젝트 특화 도구 명시 (예: `bun` 고정 — npm/yarn/pnpm 사용 금지).
-    - 이 섹션은 에이전트 성능에 가장 직접적 영향을 미치므로 **반드시 포함**한다.
+  - 프로젝트 빌드, 실행, 테스트를 위한 **구체적 명령어** 명시 (예: `bun run dev`, `bun test`).
+  - 프로젝트 특화 도구 명시 (예: `bun` 고정 — npm/yarn/pnpm 사용 금지).
+  - 이 섹션은 에이전트 성능에 가장 직접적 영향을 미치므로 **반드시 포함**한다.
 - **Golden Rules**
-    - **Immutable:** 절대 타협할 수 없는 보안/아키텍처 제약.
-    - **Do's & Don'ts:** "항상 공식 SDK를 사용하라", "API 키를 하드코딩하지 마라" 등 명확한 행동 수칙.
+  - **Immutable:** 절대 타협할 수 없는 보안/아키텍처 제약.
+  - **Do's & Don'ts:** "항상 공식 SDK를 사용하라", "API 키를 하드코딩하지 마라" 등 명확한 행동 수칙.
 - **Project Context (간결하게)**
-    - 비즈니스 목표 1~2문장.
-    - Tech Stack은 **나열만** (장황한 설명 금지).
-    - **코드베이스 개요(Architecture Overview) 금지** — 에이전트는 자체적으로 코드를 탐색하는 능력이 충분하다. 디렉토리 구조 나열은 비용만 증가시키고 성능에 영향을 주지 않는다.
+  - 비즈니스 목표 1~2문장.
+  - Tech Stack은 **나열만** (장황한 설명 금지).
+  - **코드베이스 개요(Architecture Overview) 금지** — 에이전트는 자체적으로 코드를 탐색하는 능력이 충분하다. 디렉토리 구조 나열은 비용만 증가시키고 성능에 영향을 주지 않는다.
 - **Standards & References**
-    - 코딩 컨벤션 **핵심만** (기존 문서 링크 권장, 전체 복사 금지).
-    - Git 전략 및 커밋 메시지 포맷.
-    - **Maintenance Policy:** "규칙과 코드의 괴리가 발생하면 업데이트를 제안하라"는 자가 치유 조항.
+  - 코딩 컨벤션 **핵심만** (기존 문서 링크 권장, 전체 복사 금지).
+  - Git 전략 및 커밋 메시지 포맷.
+  - **Maintenance Policy:** "규칙과 코드의 괴리가 발생하면 업데이트를 제안하라"는 자가 치유 조항.
 - **Context Map (Action-Based Routing) [선택]**
-    - 하위 `AGENTS.md`가 2개 이상 존재할 때만 작성한다.
-    - 에이전트가 자체 탐색 능력이 충분하므로, 파일이 적으면 불필요하다.
-    - **Constraint 1:** 표(Table) 형식 절대 금지.
-    - **Constraint 2:** 이모지 사용 금지.
-    - **Format:** `- **[트리거/작업 영역 명시](상대 경로)** — (한 줄 설명)`
-    - **Example:**
-        ```markdown
-        - **[API Routes 수정 (BE)](./app/api/AGENTS.md)** — Route Handler 작성 및 서버 로직 수정 시.
-        - **[UI 컴포넌트 (FE/Tailwind)](./components/AGENTS.md)** — shadcn/ui 및 스타일링 작업 시.
-        ```
+  - 하위 `AGENTS.md`가 2개 이상 존재할 때만 작성한다.
+  - 에이전트가 자체 탐색 능력이 충분하므로, 파일이 적으면 불필요하다.
+  - **Constraint 1:** 표(Table) 형식 절대 금지.
+  - **Constraint 2:** 이모지 사용 금지.
+  - **Format:** `- **[트리거/작업 영역 명시](상대 경로)** — (한 줄 설명)`
+  - **Example:**
+    ```markdown
+    - **[API Routes 수정 (BE)](./app/api/AGENTS.md)** — Route Handler 작성 및 서버 로직 수정 시.
+    - **[UI 컴포넌트 (FE/Tailwind)](./components/AGENTS.md)** — shadcn/ui 및 스타일링 작업 시.
+    ```
 
 ## Step 2: Architect Nested Rules (Deep Contextual Analysis)
 
@@ -99,11 +99,11 @@ Claude Code는 `AGENTS.md`를 직접 인식하지 않는다. **반드시 `CLAUDE
 
 ### 3.1 루트 `./CLAUDE.md` 처리
 
-| 상태 | 동작 |
-|------|------|
-| `./CLAUDE.md` 없음 | `@AGENTS.md` 한 줄만 포함하는 `./CLAUDE.md` 생성 |
-| `./CLAUDE.md` 있음 + `@AGENTS.md` 없음 | 파일 최상단에 `@AGENTS.md` 줄 추가 |
-| `./CLAUDE.md` 있음 + `@AGENTS.md` 있음 | 변경하지 않음 |
+| 상태                                   | 동작                                             |
+| -------------------------------------- | ------------------------------------------------ |
+| `./CLAUDE.md` 없음                     | `@AGENTS.md` 한 줄만 포함하는 `./CLAUDE.md` 생성 |
+| `./CLAUDE.md` 있음 + `@AGENTS.md` 없음 | 파일 최상단에 `@AGENTS.md` 줄 추가               |
+| `./CLAUDE.md` 있음 + `@AGENTS.md` 있음 | 변경하지 않음                                    |
 
 ### 3.2 하위 `AGENTS.md`가 있는 디렉토리의 `CLAUDE.md` 처리
 

@@ -5,7 +5,7 @@ description: |
   모든 리뷰어(봇·사람)의 코멘트를 처리한다.
   "코드 리뷰 반영해줘", "리뷰 코멘트 처리해줘", "PR 리뷰 적용해줘", "apply PR review comments", "handle review feedback", "autofix", "/autofix" 같은 요청에 활성화한다.
   리뷰 코멘트를 그대로 적용하지 않고, 검증에서 적절로 판정된 것만 사용자 승인(기본) 또는 자동(`--auto`)으로 반영한다.
-argument-hint: "[--auto]"
+argument-hint: '[--auto]'
 ---
 
 # autofix: PR 리뷰 스레드 검증·반영
